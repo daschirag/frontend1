@@ -1,43 +1,82 @@
-# Astro Starter Kit: Minimal
+# AQE Dashboard - Storage-Aware Approximate Query Engine
 
-```sh
-npm create astro@latest -- --template minimal
+A modern, high-performance Rust-based analytics engine with an intuitive web dashboard.
+
+## Overview
+
+AQE (Approximate Query Engine) is designed for low-latency analytics through intelligent data sampling and multi-modal pipeline execution. This repository contains the web dashboard frontend built with Astro and Tailwind CSS.
+
+## Features
+
+- **Storage Layer**: LSM-tree with memtable, SSTables, and columnar segments
+- **Query Layer**: SQL parser, planner, and pipelines (row, columnar, mixed)
+- **AQP Layer**: Sampling, estimators, and accuracy control with 0.70 target accuracy
+- **Real-time Config**: Live configuration snapshot showing engine metrics
+- **Responsive Design**: Mobile-first approach with modern neomorphic UI
+
+## Tech Stack
+
+- **Framework**: Astro 6.1.2
+- **Styling**: Tailwind CSS with Material Design 3 colors
+- **Typography**: Space Grotesk (headlines), Inter (body)
+- **Icons**: Google Material Symbols
+
+## Getting Started
+
+### Prerequisites
+- Node.js 16+ and npm
+
+### Installation
+
+```bash
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Development
 
-## 🚀 Project Structure
+```bash
+npm run dev
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+The development server will start at `http://localhost:4322/`
 
-```text
-/
-├── public/
+### Build
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```
+.
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── pages/
+│   │   └── index.astro       # Main dashboard page
+│   ├── layouts/
+│   │   └── MainLayout.astro  # Root layout with config
+│   └── styles/
+│       └── global.css         # Global styles
+├── astro.config.mjs
+├── tsconfig.json
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Configuration
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The dashboard displays live metrics configured in the Config Snapshot:
+- **Accuracy Target**: 0.70
+- **Sampling Exponent (k)**: 2.0
+- **Memtable Size**: 1,048,576 rows
+- **Resource Utilization**: 70%
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Design System
 
-## 🧞 Commands
+The UI uses a custom Material Design 3 color palette with neomorphic styling:
+- Primary Color: `#2c50cd`
+- Surface: `#f6f9ff`
+- Neomorphic shadows and depth effects for modern UI experience
 
-All commands are run from the root of the project, from a terminal:
+## License
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Rust 2024 | AQE Engine v0.1.0
